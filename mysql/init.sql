@@ -60,3 +60,22 @@ INSERT INTO sys_log (user_id, username, operation, method, ip) VALUES
 (1, 'admin', '用户登录', 'POST /api/auth/login', '127.0.0.1'),
 (1, 'admin', '查看用户列表', 'GET /api/users', '127.0.0.1'),
 (2, 'user', '用户登录', 'POST /api/auth/login', '192.168.1.100');
+
+-- 创建操作审计日志表
+CREATE TABLE IF NOT EXISTS sys_operation_log (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '日志ID',
+    operator_id BIGINT NOT NULL COMMENT '操作人ID',
+    operator_name VARCHAR(50) NOT NULL COMMENT '操作人用户名',
+    target_user_id BIGINT COMMENT '被操作账号ID',
+    target_username VARCHAR(50) COMMENT '被操作账号用户名',
+    operation_type VARCHAR(50) NOT NULL COMMENT '操作类型：UPDATE_ROLE-修改角色，UPDATE_STATUS-修改状态',
+    operation_detail VARCHAR(500) COMMENT '操作详情',
+    old_value VARCHAR(500) COMMENT '变更前值',
+    new_value VARCHAR(500) COMMENT '变更后值',
+    ip VARCHAR(50) COMMENT 'IP地址',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
+    INDEX idx_operator_id (operator_id),
+    INDEX idx_target_user_id (target_user_id),
+    INDEX idx_operation_type (operation_type),
+    INDEX idx_create_time (create_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='操作审计日志表';

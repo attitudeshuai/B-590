@@ -1,6 +1,8 @@
 package com.admin.system.controller;
 
+import com.admin.system.annotation.OperationLog;
 import com.admin.system.dto.*;
+import com.admin.system.enums.OperationType;
 import com.admin.system.service.AuthService;
 import com.admin.system.service.UserService;
 import jakarta.validation.Valid;
@@ -69,6 +71,7 @@ public class UserController {
     /**
      * 更新用户角色（仅管理员）
      */
+    @OperationLog(type = OperationType.UPDATE_ROLE, description = "更新用户角色")
     @PutMapping("/role")
     public ApiResponse<UserDTO> updateRole(
             @RequestHeader(value = "Authorization", required = false) String token,
@@ -88,6 +91,7 @@ public class UserController {
     /**
      * 更新用户状态（仅管理员）
      */
+    @OperationLog(type = OperationType.UPDATE_STATUS, description = "更新用户状态")
     @PutMapping("/status")
     public ApiResponse<UserDTO> updateStatus(
             @RequestHeader(value = "Authorization", required = false) String token,
