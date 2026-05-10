@@ -1,0 +1,54 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: admin-system
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/admin_system?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai}
+    username: ${SPRING_DATASOURCE_USERNAME:admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:admin123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+# 国密加密配置
+sm:
+  crypto:
+    # SM2 公钥（前端加密使用）
+    public-key: 04b5c7e42b3e26a8f02c5a7bb7df9e3db2b3b8f3b9b5c7e42b3e26a8f02c5a7bb7df9e3db2b3b8f3b9b5c7e42b3e26a8f02c5a7bb7df9e3db2b3b8f3b9
+    # SM2 私钥（后端解密使用）
+    private-key: 6b5c7e42b3e26a8f02c5a7bb7df9e3db2b3b8f3b9b5c7e42b3e26a8f02c5a7b
+    # SM4 密钥（对称加密，32个十六进制字符 = 16字节）
+    sm4-key: 0123456789abcdef0123456789abcdef
+
+# 验证码配置
+captcha:
+  expire: 300  # 验证码过期时间（秒）
+  width: 150
+  height: 50
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.admin.system: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
