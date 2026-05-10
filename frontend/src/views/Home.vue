@@ -22,6 +22,7 @@
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item icon="el-icon-user" command="profile">个人中心</el-dropdown-item>
               <el-dropdown-item icon="el-icon-s-custom" command="users">用户管理</el-dropdown-item>
+              <el-dropdown-item icon="el-icon-document-copy" command="auditLogs">操作审计</el-dropdown-item>
               <el-dropdown-item divided icon="el-icon-switch-button" command="logout">
                 退出登录
               </el-dropdown-item>
@@ -202,7 +203,7 @@ export default {
           title: '日志管理',
           desc: '查看操作日志',
           gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-          route: '/users'
+          route: '/audit-logs'
         },
         {
           icon: 'el-icon-s-claim',
@@ -259,6 +260,8 @@ export default {
         this.$router.push('/profile')
       } else if (command === 'users') {
         this.$router.push('/users')
+      } else if (command === 'auditLogs') {
+        this.$router.push('/audit-logs')
       }
     },
 
