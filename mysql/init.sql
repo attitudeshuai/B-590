@@ -41,22 +41,27 @@ INSERT INTO sys_user (username, password, nickname, email, phone, role, status) 
 ('lisi', '207cf410532f92a47dee245ce9b11ff71f578ebd763eb3bbea44ebd043d018fb', '李四', 'lisi@example.com', '13800138003', 'user', 1),
 ('wangwu', '207cf410532f92a47dee245ce9b11ff71f578ebd763eb3bbea44ebd043d018fb', '王五', 'wangwu@example.com', '13800138004', 'user', 0);
 
--- 创建操作日志表（可选扩展）
-CREATE TABLE IF NOT EXISTS sys_log (
+-- 创建操作审计日志表
+CREATE TABLE IF NOT EXISTS sys_operation_log (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '日志ID',
-    user_id BIGINT COMMENT '用户ID',
-    username VARCHAR(50) COMMENT '用户名',
-    operation VARCHAR(100) COMMENT '操作',
-    method VARCHAR(200) COMMENT '请求方法',
-    params TEXT COMMENT '请求参数',
-    ip VARCHAR(50) COMMENT 'IP地址',
-    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-    INDEX idx_user_id (user_id),
+    operator_id BIGINT NOT NULL COMMENT '操作人ID',
+    operator_username VARCHAR(50) NOT NULL COMMENT '操作人用户名',
+    target_user_id BIGINT COMMENT '被操作用户ID',
+    target_username VARCHAR(50) COMMENT '被操作用户名',
+    operation_type VARCHAR(30) NOT NULL COMMENT '操作类型：UPDATE_ROLE-修改角色，UPDATE_STATUS-修改状态',
+    operation_desc VARCHAR(200) COMMENT '操作描述',
+    old_value VARCHAR(100) COMMENT '修改前值',
+    new_value VARCHAR(100) COMMENT '修改后值',
+    ip_address VARCHAR(50) COMMENT '操作IP地址',
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
+    INDEX idx_operator_id (operator_id),
+    INDEX idx_target_user_id (target_user_id),
+    INDEX idx_operation_type (operation_type),
     INDEX idx_create_time (create_time)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='操作日志表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='操作审计日志表';
 
--- 插入一些演示日志
-INSERT INTO sys_log (user_id, username, operation, method, ip) VALUES
-(1, 'admin', '用户登录', 'POST /api/auth/login', '127.0.0.1'),
-(1, 'admin', '查看用户列表', 'GET /api/users', '127.0.0.1'),
-(2, 'user', '用户登录', 'POST /api/auth/login', '192.168.1.100');
+-- 插入一些演示审计日志
+INSERT INTO sys_operation_log (operator_id, operator_username, target_user_id, target_username, operation_type, operation_desc, old_value, new_value, ip_address) VALUES
+(1, 'admin', 2, 'user', 'UPDATE_ROLE', '更新用户角色', 'user', 'admin', '127.0.0.1'),
+(1, 'admin', 3, 'zhangsan', 'UPDATE_STATUS', '更新用户状态', '1', '0', '127.0.0.1'),
+(1, 'admin', 5, 'wangwu', 'UPDATE_STATUS', '更新用户状态', '0', '1', '192.168.1.100');
