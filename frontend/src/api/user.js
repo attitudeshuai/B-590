@@ -41,3 +41,10 @@ export function updateUserStatus(userId, status) {
 export function getUserById(id) {
   return request.get(`/users/${id}`)
 }
+
+/**
+ * 获取操作审计日志列表
+ */
+export function getOperationLogs(params) {
+  return request.get('/operation-logs', { params })
+}
